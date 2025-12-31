@@ -5,10 +5,13 @@ export interface Post {
   title: string;
   date: string;
   excerpt: string;
-  content: string;
+  content: string; // Markdown 格式（fallback）
+  blocks?: any[]; // Notion API 原始块数据
+  recordMap?: any; // react-notion-x 的 recordMap 格式
   tags: string[];
   author?: string;
   coverImage?: string;
+  filename?: string; // 原始文件名（用于 WebDAV）
 }
 
 // Memos 用户类型

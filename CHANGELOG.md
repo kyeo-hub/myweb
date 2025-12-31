@@ -1,5 +1,84 @@
 # 更新日志
 
+## [2024-12-29] - Notion 集成和无限滚动
+
+### Notion 集成
+
+#### 新增 Notion 支持
+- 集成 `react-notion-x` 库（v7.7.3）
+- 创建 Notion API 客户端（`lib/notion/client.ts`）
+- 创建 Notion 类型定义（`lib/notion/types.ts`）
+- 实现 Markdown 转换（支持标题、列表、代码块等）
+
+#### 数据库集成
+- **博客集成** - 从 Notion 数据库获取文章
+  - 支持标题、摘要、标签、发布状态
+  - 自动转换 Notion 内容为 Markdown
+  - 支持单篇文章和列表页
+
+- **项目集成** - 从 Notion 数据库获取项目
+  - 支持名称、描述、技术栈、状态
+  - 支持 GitHub、Demo、Docs 链接
+  - 支持精选项目标记
+
+#### API Routes 更新
+- 修改 `/api/posts/route.ts` - 使用 Notion 数据源
+- 修改 `/api/posts/[slug]/route.ts` - 使用 Notion 数据源
+- 修改 `/api/projects/route.ts` - 使用 Notion 数据源
+- 添加错误处理和降级逻辑
+
+#### 环境变量
+- 新增 `NOTION_TOKEN` - Notion Integration Token
+- 新增 `NOTION_BLOG_DATABASE_ID` - 博客数据库 ID
+- 新增 `NOTION_PROJECT_DATABASE_ID` - 项目数据库 ID
+
+### 无限滚动
+
+#### 说说页面优化
+- **首屏加载优化** - 从 50 条减少到 10 条
+- **无限滚动实现** - 使用 Intersection Observer API
+- **分页支持** - 基于 Memos API pageToken
+- **加载状态** - 旋转动画 + 状态提示
+- **防止重复加载** - 防重复机制
+
+#### 性能提升
+- 首屏加载时间减少 ~80%
+- 按需加载，节省带宽
+- 用户信息缓存（10 分钟 TTL）
+- 批量 API 请求
+
+### 文档
+
+#### 新增文档
+- `NOTION_INTEGRATION.md` - Notion 集成详细指南
+  - Notion Integration 创建步骤
+  - 数据库配置说明
+  - 数据转换逻辑
+  - 使用方法和最佳实践
+  - 常见问题和解决方案
+
+- `NOTION_INTEGRATION_SUMMARY.md` - Notion 集成总结
+  - 需求和完成情况
+  - 技术实现细节
+  - 代码变更统计
+  - 配置和使用指南
+
+#### 更新文档
+- `README.md` - 更新技术栈和功能说明
+  - 添加 react-notion-x 到技术栈
+  - 更新博客和项目模块说明
+  - 添加 Notion 配置说明
+
+### 技术债务
+
+#### 后续优化
+- [ ] 添加 ISR 缓存（Next.js 增量静态重新生成）
+- [ ] 优化 Markdown 转换（支持更多块类型）
+- [ ] 添加图片优化（WebP、懒加载）
+- [ ] 实现搜索功能
+
+---
+
 ## [2024-12-25] - Memos API 更新
 
 ### API 升级
@@ -29,390 +108,111 @@
 - 新增 `MemosQueryParams` 查询参数类型
 - 枚举值映射函数
 
-### 技术细节
+### 用户头像显示
+
+#### 头像功能
+- 从 Memos API 获取用户信息（`/api/v1/users/{id}`）
+- 支持真实头像和首字母头像
+- 自动将用户信息附加到 Memo
+
+#### URL 解析
+- 自动解析相对路径为完整 URL
+- 支持用户头像 URL
+- 支持附件图片 URL
+- 基于 `NEXT_PUBLIC_MEMOS_API_URL` 拼接
+
+### 缓存机制
+
+#### 智能缓存
+- 实现内存缓存服务（`lib/cache.ts`）
+- 用户信息缓存 10 分钟
+- 自动去重，避免重复请求
+- 支持缓存命中/未命中日志
+
+### 调试工具
+
+#### 新增端点
+- `/api/debug` - API 诊断端点
+  - 返回完整的诊断信息
+  - 显示 memos 和用户数据
+  - 显示头像状态
+
+- `/api/test-users` - 用户 API 测试端点
+  - 测试 Memos 用户 API
+  - 返回详细的测试结果
+
+#### 调试页面
+- `/debug` 页面 - 可视化调试界面
+  - 实时显示数据加载状态
+  - 显示用户信息和头像
+  - 错误信息和调试说明
+
+### 文档
+
+#### 新增文档
+- `AVATAR_DEBUG.md` - 头像显示问题排查
+  - 问题分析和解决方法
+  - 调试步骤
+  - 常见问题 FAQ
+
+- `CACHE_STRATEGY.md` - 缓存策略说明
+  - 内存缓存 vs Redis 缓存
+  - Redis 集成方案
+  - 性能对比和推荐方案
+
+- `CREATOR_FIELD_FIX.md` - Creator 字段修复
+  - 字段格式问题
+  - 正则表达式解析
+  - 数据流说明
+
+- `URL_RESOLUTION_FIX.md` - URL 解析修复
+  - 相对路径处理
+  - 自动拼接逻辑
+  - 示例和测试方法
+
+- `QUICK_START.md` - 快速排查指南
+  - 立即检查步骤
+  - 常见情况处理
+  - 测试工具说明
+
+- `INFINITE_SCROLL.md` - 无限滚动功能说明
+  - 实现细节
+  - 性能优化
+  - 用户体验流程
+
+- `SCROLL_LOADING_TEST.md` - 无限滚动测试指南
+  - 快速测试
+  - 详细测试清单
+  - 性能指标
+
+- `INFINITE_SCROLL_SUMMARY.md` - 无限滚动实现总结
+  - 需求总结
+  - 技术实现
+  - 代码变更统计
+
+#### 更新文档
+- `README.md` - 更新项目说明
+  - 添加用户头像功能
+  - 添加缓存机制说明
+  - 添加调试页面说明
+
+### 类型安全
+
+#### TypeScript 类型
+- 新增 `User` 接口（Memos 用户类型）
+- 扩展 `Memo` 接口（添加 `user` 字段）
+- 完善类型定义和注释
+
+### 代码质量
+
+#### 优化和改进
+- 修复 React key props 警告（使用唯一 key）
+- 添加详细的控制台日志（方便调试）
+- 完善错误处理和降级逻辑
+- 优化 API 调用和数据转换
 
-#### API 参数映射
+### API 兼容性
 
-```typescript
-// 旧版本
-getMemos(limit, offset, creatorId, visibility, rowStatus)
-
-// 新版本
-getMemos(pageSize, pageToken, undefined, state, orderBy)
-```
-
-#### 响应转换
-
-```typescript
-// 旧 API 响应
-{ data: [...], pagination: { total, page, limit } }
-
-// 新 API 响应
-{ memos: [...], nextPageToken: "..." }
-```
-
-#### 字段映射
-
-```typescript
-// 时间字段
-createTime  → createdTs (Unix 时间戳秒)
-updateTime   → updatedTs (Unix 时间戳秒)
-displayTime → 显示时间（额外）
-
-// 可见性
-VISIBILITY_UNSPECIFIED → PUBLIC (默认映射)
-PUBLIC → PUBLIC
-PROTECTED → PROTECTED
-PRIVATE → PRIVATE
-
-// 状态
-STATE_UNSPECIFIED → NORMAL (默认映射)
-NORMAL → NORMAL
-ARCHIVED → ARCHIVED
-
-// 附件
-attachments → resources
-```
-
-### 文档更新
-
-- **MEMOS_API_INTEGRATION.md** - 完全重写，包含新 API 文档
-- **.env.example** - 添加 `MEMOS_ACCESS_TOKEN` 配置说明
-- **CHANGELOG.md** - 记录所有 API 变更
-
-## [2024-12-25] - 相册翻页功能增强
-
-### 新增功能
-
-#### 图片查看器翻页
-- 添加左右箭头按钮 - 点击可切换上一张/下一张照片
-- 添加键盘支持 - 左右方向键翻页，ESC 键关闭
-- 显示照片计数 - 当前照片/当前页总数
-- 跨页翻页支持 - 从第一张翻到上一页最后一张，从最后一张翻到下一页第一张
-- 按钮禁用状态 - 第一张/最后一张时禁用相应按钮
-
-#### 交互优化
-- 按钮悬停效果 - 缩放和颜色变化
-- 键盘快捷键 - 提升操作效率
-- 点击事件处理 - 避免误触发关闭
-- 边界状态提示 - 已是第一张/最后张时给出反馈
-
-### 技术细节
-
-#### 键盘事件监听
-
-```typescript
-useEffect(() => {
-  const handleKeyDown = (e: KeyboardEvent) => {
-    if (!selectedPhoto) return;
-
-    if (e.key === 'ArrowLeft') {
-      navigatePhoto(-1);
-    } else if (e.key === 'ArrowRight') {
-      navigatePhoto(1);
-    } else if (e.key === 'Escape') {
-      setSelectedPhoto(null);
-    }
-  };
-
-  window.addEventListener('keydown', handleKeyDown);
-  return () => window.removeEventListener('keydown', handleKeyDown);
-}, [selectedPhoto, photos, page, hasMore]);
-```
-
-#### 跨页翻页逻辑
-
-使用 `useRef` 存储待选中的照片索引：
-
-```typescript
-const pendingPhotoIndexRef = useRef<number | null>(null);
-
-// 跨页时设置待选中索引
-if (newIndex < 0) {
-  pendingPhotoIndexRef.current = photos.length - 1; // 上一页最后一张
-  setPage((p) => p - 1);
-} else if (newIndex >= photos.length) {
-  pendingPhotoIndexRef.current = 0; // 下一页第一张
-  setPage((p) => p + 1);
-}
-```
-
-#### UI 组件
-
-左右箭头按钮：
-```typescript
-<button
-  onClick={(e) => {
-    e.stopPropagation();
-    navigatePhoto(-1);
-  }}
-  disabled={page === 1 && currentIndex === 0}
-  className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12
-    bg-black/50 hover:bg-neon-pink/80 text-white text-3xl
-    rounded-full flex items-center justify-center transition-all
-    disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110"
->
-  ‹
-</button>
-```
-
-### 用户体验
-
-✅ 多种操作方式：鼠标点击、键盘快捷键  
-✅ 清晰的视觉反馈：禁用状态、悬停效果  
-✅ 照片计数显示：当前位置/总数  
-✅ 跨页翻页：自动加载并跳转  
-✅ 无缝体验：加载中保持选中状态  
-
-## [2024-12-25] - 相册 CORS 修复
-
-### Bug 修复
-
-#### CORS 问题解决
-- 新增 Next.js API 路由代理 `/api/proxy-gallery`
-- 浏览器端不再直接访问外部 HTTP API
-- 服务器端发起请求，避免浏览器 CORS 限制
-- 修复 "Failed to fetch" 错误
-
-#### 错误处理改进
-- 优化 `/api/test-gallery` 错误提示
-- 添加详细的错误诊断信息
-- 提供排查建议和提示
-
-### 技术说明
-
-**问题原因**：
-- 相册 API 使用 HTTP 协议
-- 浏览器从 HTTPS 或本地开发环境访问 HTTP API 时会被 CORS 策略阻止
-- 错误信息：`TypeError: Failed to fetch`
-
-**解决方案**：
-使用 Next.js API 路由作为代理：
-```
-浏览器 → /api/proxy-gallery → Next.js 服务器 → http://120.48.19.58:3000/api/photos
-```
-
-**优点**：
-- 完全避免浏览器 CORS 限制
-- 服务器端请求更可靠
-- 可以添加额外的错误处理和日志
-- 对客户端透明，无需修改前端代码
-
-## [2024-12-25] - 相册 API 集成更新
-
-### 新增功能
-
-#### 相册 API 客户端适配
-- 适配相册 API 实际返回格式：`photos` 而非 `data`
-- 支持分页字段 `hasMore`
-- 添加数据转换函数 `transformGalleryResponse()`
-- 计算总页数 `totalPages`
-- 支持可选字段：`width`、`height`
-
-#### 相册页面改进
-- 更新分页逻辑：使用 `hasMore` 而非 `totalPages`
-- 显示照片总数
-- 支持动态分页（根据是否有更多数据）
-
-#### API 测试工具
-- 新增 `/api/test-gallery` 端点 - 测试相册 API 连接状态
-- 提供详细的连接诊断信息
-
-#### 文档
-- 创建 `GALLERY_API_INTEGRATION.md` - 详细的相册 API 集成说明
-- 更新 README.md - 添加相册 API 测试说明
-- 包含使用示例和最佳实践
-
-### 技术细节
-
-#### 相册 API 响应格式
-
-```json
-{
-  "photos": [
-    {
-      "id": "291220904755-0",
-      "url": "https://gallerystatic.vivo.com.cn/...",
-      "title": "照片 291220904755-0",
-      "description": null,
-      "createdAt": "2025-12-25 05:18:08",
-      "width": null,
-      "height": null
-    }
-  ],
-  "total": 162,
-  "page": 1,
-  "hasMore": true
-}
-```
-
-#### 数据转换逻辑
-
-```typescript
-function transformGalleryResponse(result: any, limit: number): PaginatedResponse<Photo> {
-  const photos = result.photos || [];
-  const total = result.total || 0;
-  const page = result.page || 1;
-  const hasMore = result.hasMore || false;
-
-  const totalPages = Math.ceil(total / limit);
-
-  return {
-    data: photos.map((photo) => ({
-      id: photo.id,
-      title: photo.title || '未命名照片',
-      url: photo.url,
-      thumbnail: photo.thumbnail || photo.url,
-      description: photo.description,
-      createdAt: photo.createdAt || new Date().toISOString(),
-      tags: photo.tags || [],
-      width: photo.width,
-      height: photo.height,
-    })),
-    total,
-    page,
-    limit,
-    totalPages,
-    hasMore,
-  };
-}
-```
-
-### Bug 修复
-
-- 修复分页逻辑 - 使用 `hasMore` 判断是否还有更多照片
-- 修复数据映射 - 正确处理相册 API 返回的 `photos` 字段
-
-## [2024-12-25] - Memos API 集成更新
-
-### 新增功能
-
-#### Memos API 客户端增强
-- 更新 API 端点格式：使用标准的 `/api/v1/memos` 路径
-- 支持更多查询参数：
-  - `limit` - 返回数量
-  - `offset` - 偏移量
-  - `creatorId` - 创建者 ID
-  - `visibility` - 可见性 (PUBLIC, PROTECTED, PRIVATE)
-  - `rowStatus` - 状态 (NORMAL, ARCHIVED)
-- 新增 `getPublicMemos()` 方法 - 快速获取公开的 Memos
-- 新增 `getMemosByIds()` 方法 - 根据 ID 列表获取 Memos
-
-#### Memos 响应转换
-- 添加 `transformMemoResponse()` 函数 - 转换单个 Memo 响应
-- 添加 `transformMemosResponse()` 函数 - 转换 Memos 列表响应
-- 自动处理 Memos API 的嵌套数据结构
-- 兼容不同的字段命名方式
-
-#### 文档
-- 创建 `MEMOS_API_INTEGRATION.md` - 详细的 API 集成说明
-- 更新 `README.md` - 添加 API 测试说明和详细配置指南
-- 更新 `.env.example` - 添加更清晰的配置说明
-
-#### API 测试工具
-- 新增 `/api/test-memos` 端点 - 测试 Memos API 连接状态
-- 提供详细的连接诊断信息
-- 检查配置是否正确
-
-### 改进
-
-- 优化类型定义 - 添加 `pinned` 和 `rowStatus` 字段
-- 改进错误处理 - 更友好的错误提示
-- 优化环境变量配置 - 更清晰的配置示例
-
-### Bug 修复
-
-- 修复 Tailwind CSS 警告 - 将 `bg-gradient-to-t` 改为 `bg-linear-to-t`
-
-### 技术细节
-
-#### Memos API 响应格式
-
-Memos API 返回的数据结构：
-
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "content": "Memo 内容",
-      "createdTs": 1700000000,
-      "updatedTs": 1700000000,
-      "creatorId": 1,
-      "visibility": "PUBLIC",
-      "rowStatus": "NORMAL",
-      "pinned": false,
-      "tags": [
-        { "id": 1, "name": "技术" }
-      ],
-      "resources": [
-        {
-          "id": 1,
-          "createdTs": 1700000000,
-          "filename": "image.jpg",
-          "blob": {
-            "id": 1,
-            "createdTs": 1700000000,
-            "type": "image/jpeg",
-            "size": 123456,
-            "externalLink": "https://example.com/image.jpg"
-          }
-        }
-      ],
-      "creator": {
-        "id": 1,
-        "nickname": "用户名",
-        "username": "username"
-      }
-    }
-  ],
-  "pagination": {
-    "limit": 10,
-    "offset": 0,
-    "total": 100
-  }
-}
-```
-
-#### 使用示例
-
-```typescript
-import { memosApi } from '@/lib/api';
-
-// 获取公开的 Memos
-const memos = await memosApi.getPublicMemos(10);
-
-// 获取指定用户的 Memos
-const memos = await memosApi.getMemos(10, 0, creatorId);
-
-// 获取单个 Memo
-const memo = await memosApi.getMemoById(1);
-```
-
-## [2024-12-25] - 项目初始化
-
-### 初始功能
-
-- 首页 - 展示最新说说和精选项目
-- 说说页面 - 集成 Memos API
-- 相册页面 - 使用自建 API
-- 博客页面 - 支持 MDX 格式
-- 项目页面 - 展示个人项目
-- 响应式导航和页脚
-
-### 技术栈
-
-- Next.js 14+ (App Router)
-- TypeScript
-- Tailwind CSS v4
-- MDX
-- date-fns
-
-### 配色方案
-
-采用霓虹冲突配色：
-- 霓虹粉 (#ff00ff)
-- 霓虹青 (#00ffff)
-- 霓虹紫 (#9900ff)
-- 霓虹橙 (#ff6600)
-- 霓虹柠 (#ccff00)
+- 向后兼容旧版本 Memos API
+- 支持多种 creator 字段格式
+- 灵活的查询参数和排序

@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { blogApi } from '@/lib/api';
+import { useBlogPosts } from '@/lib/api';
 import { type Post } from '@/lib/types';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
@@ -10,22 +9,9 @@ import { format } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
 
 export default function BlogPage() {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: posts, isLoading } = useBlogPosts();
 
-  useEffect(() => {
-    async function loadPosts() {
-      try {
-        const data = await blogApi.getPosts();
-        setPosts(data);
-      } catch (error) {
-        console.error('Error loading posts:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadPosts();
-  }, []);
+  console.log('[Blog List] Posts:', posts?.map(p => ({ id: p.id, slug: p.slug, title: p.title })));
 
   return (
     <div className="min-h-screen diagonal-gradient">
@@ -40,7 +26,7 @@ export default function BlogPage() {
             <p className="text-gray-300">分享技术心得与生活感悟</p>
           </div>
 
-          {loading ? (
+          {isLoading ? (
             <div className="text-center text-gray-400 py-12">加载中...</div>
           ) : posts.length > 0 ? (
             <div className="space-y-8">

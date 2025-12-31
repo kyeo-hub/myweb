@@ -7,8 +7,7 @@
 - **Next.js 14+** - React 框架，使用 App Router
 - **TypeScript** - 类型安全
 - **Tailwind CSS v4** - 样式框架
-- **MDX** - Markdown 扩展
-- **React Query** - 数据获取
+- **react-notion-x** - Notion API 客户端
 - **date-fns** - 日期处理
 
 ## 功能模块
@@ -22,6 +21,8 @@
 - 新版 API 已完全重构，遵循官方文档
 - 用户头像显示（真实头像或首字母头像）
 - 智能缓存机制，避免重复请求
+- 无限滚动加载，无需手动翻页
+- 首屏只加载 10 条，提升加载速度
 
 **调试页面**: 访问 `/debug` 查看 Memos API 调用状态和用户信息
 
@@ -34,16 +35,23 @@
 **注意**：相册 API 使用 HTTP 协议，可能遇到 CORS 问题。本项目已通过 Next.js API 路由代理解决此问题。
 
 ### 3. 博客 (Blog)
-- 文章列表
-- 单篇文章详情
-- 支持 MDX 格式
+- **集成 Notion** - 使用 react-notion-x 从 Notion 获取内容
+- 文章列表和详情页
+- 支持 Markdown 格式（从 Notion 自动转换）
 - 标签分类
+- 自动发布流程（通过 Notion Published 字段控制）
+
+**详细配置**: 查看 `NOTION_INTEGRATION.md`
 
 ### 4. 项目 (Projects)
-- 项目展示
+- **集成 Notion** - 使用 react-notion-x 从 Notion 获取内容
+- 项目展示和筛选
 - 技术栈标签
 - 链接（GitHub, Demo, 文档）
 - 状态标签（活跃、维护中、已归档）
+- 精选项目（首页展示）
+
+**详细配置**: 查看 `NOTION_INTEGRATION.md`
 
 ## 配色方案
 
@@ -61,32 +69,35 @@
 ```
 d:/projects/site/
 ├── app/                    # Next.js App Router
-│   ├── api/               # API routes
-│   │   ├── posts/         # Blog API
-│   │   └── projects/      # Projects API
-│   ├── blog/              # Blog 页面
+│   ├── api/                 # API Routes
+│   │   ├── posts/          # 博客 API (Notion)
+│   │   ├── projects/       # 项目 API (Notion)
+│   │   ├── debug/          # 调试 API
+│   │   └── proxy-gallery/ # 相册 API 代理
+│   ├── blog/              # 博客页面
 │   │   ├── page.tsx
-│   │   └── [slug]/page.tsx
-│   ├── memos/             # Memos 页面
-│   ├── gallery/           # 相册页面
-│   ├── projects/          # 项目页面
-│   ├── layout.tsx
-│   ├── page.tsx           # 首页
-│   └── globals.css        # 全局样式
-├── components/            # 组件
-│   ├── layout/           # 布局组件
-│   ├── blog/
-│   ├── memos/
-│   ├── gallery/
-│   └── projects/
-├── content/               # Markdown 内容
-│   ├── posts/             # Blog 文章
-│   └── projects/          # 项目信息
-├── lib/                   # 工具函数
-│   ├── types/             # 类型定义
-│   ├── utils/             # 工具函数
-│   └── api/               # API 客户端
-└── public/                # 静态资源
+│   │   └── [slug]/       # 文章详情页
+│   ├── memos/             # 说说页面（无限滚动）
+│   ├── projects/           # 项目页面
+│   ├── gallery/            # 相册页面
+│   ├── debug/             # 调试页面
+│   ├── layout.tsx          # 根布局
+│   └── globals.css         # 全局样式
+├── components/            # React 组件
+│   └── layout/            # 布局组件
+│       ├── Navigation.tsx
+│       └── Footer.tsx
+├── lib/                  # 工具库
+│   ├── api/               # API 客户端
+│   ├── notion/             # Notion 客户端和类型
+│   ├── cache.ts           # 缓存服务
+│   ├── types/            # TypeScript 类型定义
+│   └── utils/            # 工具函数
+├── public/               # 静态资源
+├── content/              # 内容文件（如需要）
+├── .env.local           # 环境变量（本地，不提交）
+├── .env.example        # 环境变量示例
+└── package.json          # 项目依赖
 ```
 
 ## 快速开始
@@ -99,37 +110,38 @@ npm install
 
 ### 2. 配置环境变量
 
-复制 `.env.example` 为 `.env.local`，并配置以下变量：
+复制 `.env.example` 到 `.env.local` 并配置：
 
 ```bash
-# Memos API
-NEXT_PUBLIC_MEMOS_API_URL=https://your-memos-instance.com
+# Memos API 配置
+NEXT_PUBLIC_MEMOS_API_URL=https://memos.example.com
+MEMOS_ACCESS_TOKEN=your_access_token_here
 
-# 相册 API
+# Notion API 配置
+NOTION_TOKEN=your_notion_integration_token_here
+NOTION_BLOG_DATABASE_ID=your_blog_database_id_here
+NOTION_PROJECT_DATABASE_ID=your_project_database_id_here
+
+# 相册 API 配置
 NEXT_PUBLIC_GALLERY_API_URL=http://120.48.19.58:3000
+
+# 可选：站点配置
+NEXT_PUBLIC_SITE_NAME=我的个人网站
+NEXT_PUBLIC_SITE_URL=https://yoursite.com
 ```
 
-**Memos API 配置提示**：
-- 使用官方实例：`https://usememos.com`
-- 使用自建实例：`https://memos.example.com`
-- 使用本地实例：`http://localhost:9090`
-- 注意：不要在 URL 末尾添加 `/api/v1`
+### 3. 配置 Notion
 
-### 3. 测试 API 连接
+详细配置步骤请查看 [NOTION_INTEGRATION.md](./NOTION_INTEGRATION.md)
 
-配置完环境变量后，可以测试 API 是否连接正常：
+简要步骤：
+1. 创建 Notion Integration
+2. 创建博客和项目数据库
+3. 配置数据库属性
+4. 连接数据库到 Integration
+5. 获取数据库 ID 并配置到 `.env.local`
 
-```bash
-# 启动开发服务器
-npm run dev
-```
-
-- Memos API 测试：访问 `http://localhost:3000/api/test-memos`
-- 相册 API 测试：访问 `http://localhost:3000/api/test-gallery`
-
-如果返回 `success: true`，说明连接成功！
-
-### 4. 启动开发服务器
+### 4. 运行开发服务器
 
 ```bash
 npm run dev
@@ -137,155 +149,55 @@ npm run dev
 
 访问 http://localhost:3000
 
-### 4. 构建生产版本
+### 5. 构建生产版本
 
 ```bash
 npm run build
 npm start
 ```
 
-## API 集成
+## 配色方案
 
-### Memos API
+采用霓虹配色，具有高对比度和视觉冲击力：
 
-Memos 是一个开源的笔记和备忘录工具，提供 RESTful API。
+- **霓虹粉** (#ff00ff)
+- **霓虹青** (#00ffff)
+- **霓虹紫** (#9900ff)
 
-#### API 端点
+## 调试工具
 
-- **获取 Memos 列表**: `GET /api/v1/memos`
-- **获取单个 Memo**: `GET /api/v1/memos/:id`
+### 调试页面
 
-#### 查询参数
+访问 `/debug` 查看详细的诊断信息：
+- Memos API 调用状态
+- 用户信息加载情况
+- 数据格式验证
+- 性能指标
 
-| 参数 | 类型 | 说明 |
-|------|------|------|
-| limit | number | 返回数量 |
-| offset | number | 偏移量 |
-| creatorId | number | 创建者 ID |
-| visibility | string | 可见性 (PUBLIC, PROTECTED, PRIVATE) |
-| rowStatus | string | 状态 (NORMAL, ARCHIVED) |
+### API 测试端点
 
-#### 响应格式
+- `/api/test-memos` - 测试 Memos API
+- `/api/test-gallery` - 测试相册 API
+- `/api/test-users` - 测试用户 API
 
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "content": "Memo 内容",
-      "createdTs": 1700000000,
-      "updatedTs": 1700000000,
-      "creatorId": 1,
-      "visibility": "PUBLIC",
-      "rowStatus": "NORMAL",
-      "pinned": false,
-      "tags": [
-        { "id": 1, "name": "技术" }
-      ],
-      "resources": [
-        {
-          "id": 1,
-          "createdTs": 1700000000,
-          "filename": "image.jpg",
-          "blob": {
-            "id": 1,
-            "createdTs": 1700000000,
-            "type": "image/jpeg",
-            "size": 123456,
-            "externalLink": "https://example.com/image.jpg"
-          }
-        }
-      ],
-      "creator": {
-        "id": 1,
-        "nickname": "用户名",
-        "username": "username"
-      }
-    }
-  ],
-  "pagination": {
-    "limit": 10,
-    "offset": 0,
-    "total": 100
-  }
-}
-```
+## 文档
 
-#### 使用示例
+- [NOTION_INTEGRATION.md](./NOTION_INTEGRATION.md) - Notion 集成详细指南
+- [MEMOS_API_INTEGRATION.md](./MEMOS_API_INTEGRATION.md) - Memos API 集成指南
+- [AVATAR_DEBUG.md](./AVATAR_DEBUG.md) - 头像显示问题排查
+- [CACHE_STRATEGY.md](./CACHE_STRATEGY.md) - 缓存策略说明
+- [INFINITE_SCROLL.md](./INFINITE_SCROLL.md) - 无限滚动功能说明
+- [SCROLL_LOADING_TEST.md](./SCROLL_LOADING_TEST.md) - 无限滚动测试指南
+- [CHANGELOG.md](./CHANGELOG.md) - 更新日志
 
-在 `lib/api/index.ts` 中已集成：
+## 贡献
 
-```typescript
-// 获取公开的 Memos
-const memos = await memosApi.getPublicMemos(10);
-
-// 获取指定用户的 Memos
-const memos = await memosApi.getMemos(10, 0, creatorId);
-
-// 获取单个 Memo
-const memo = await memosApi.getMemoById(1);
-```
-
-### 相册 API
-
-相册 API 配置：
-
-```
-GET http://120.48.19.58:3000/api/photos?page=1&limit=20
-```
-
-返回格式：
-
-```typescript
-{
-  data: Photo[],
-  total: number,
-  page: number,
-  limit: number,
-  totalPages: number
-}
-```
-
-## 添加内容
-
-### 添加博客文章
-
-编辑 `app/api/posts/route.ts` 和 `app/api/posts/[slug]/route.ts`，添加新的文章数据。
-
-### 添加项目
-
-编辑 `app/api/projects/route.ts`，添加新的项目数据。
-
-## 自定义
-
-### 修改配色
-
-在 `app/globals.css` 中修改 CSS 变量：
-
-```css
-:root {
-  --neon-pink: #ff00ff;
-  --neon-cyan: #00ffff;
-  --neon-purple: #9900ff;
-  --neon-orange: #ff6600;
-  --neon-lime: #ccff00;
-}
-```
-
-### 修改导航
-
-编辑 `components/layout/Navigation.tsx` 中的 `navItems` 数组。
-
-## 部署
-
-### Vercel
-
-项目已配置好，可以直接推送到 GitHub 并在 Vercel 部署。
-
-### 其他平台
-
-运行 `npm run build` 后，将 `.next` 文件夹部署到任何 Node.js 服务器。
+欢迎贡献代码、报告问题或提出建议！
 
 ## 许可证
 
-MIT
+本项目采用开源许可证，欢迎使用和修改。
+
+---
+
+**使用 Notion + Next.js 构建个人网站！🚀**

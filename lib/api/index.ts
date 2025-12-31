@@ -1,5 +1,6 @@
 import type { Memo, Photo, Post, Project, PaginatedResponse, User } from '@/lib/types';
 import { cacheService, cacheKeys } from '@/lib/cache';
+import { useQuery } from '@tanstack/react-query';
 
 /**
  * 处理相对路径，拼接完整的 URL
@@ -253,7 +254,7 @@ export const memosApi = {
     visibility?: 'PUBLIC' | 'PROTECTED' | 'PRIVATE',
     state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED',
     orderBy?: string
-  ): Promise<{ memos: Memo[]; users: Map<number, User> }> {
+  ): Promise<{ memos: Memo[]; users: Map<number, User>; nextPageToken?: string }> {
     console.log(`[API] getMemosWithUsers called with pageSize=${pageSize}`);
     const result = await this.getMemos(
       pageSize,
@@ -303,6 +304,7 @@ export const memosApi = {
     return {
       memos: result.memos,
       users,
+      nextPageToken: result.nextPageToken,
     };
   },
 };
@@ -394,6 +396,25 @@ export const blogApi = {
       return null;
     }
   },
+};
+
+/**
+ * Blog API Hooks（使用 React Query）
+ * 提供自动缓存、请求去重等功能
+ */
+export const useBlogPosts = () => {
+  return useQuery({
+    queryKey: ['blog-posts'],
+    queryFn: () => blogApi.getPosts(),
+  });
+};
+
+export const useBlogPost = (slug: string) => {
+  return useQuery({
+    queryKey: ['blog-post', slug],
+    queryFn: () => blogApi.getPostBySlug(slug),
+    enabled: !!slug,
+  });
 };
 
 // ===== Memos 响应转换函数 =====

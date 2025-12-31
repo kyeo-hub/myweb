@@ -126,14 +126,338 @@ body {
 }
 
 /* 代码块样式 */
-pre {
+code {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+}
+
+/* Markdown 内容样式 */
+.markdown-content pre {
+  white-space: pre !important;
+  word-wrap: normal;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.markdown-content pre code {
+  white-space: pre !important;
+  display: block !important;
+}
+
+.markdown-content code {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+/* Highlight.js 代码块 */
+.markdown-content pre code.hljs {
+  display: block !important;
+  white-space: pre !important;
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: #e6e6e6;
+  background: transparent !important;
+}
+
+/* 代码块内的 span 元素（语法高亮） */
+.markdown-content pre code span {
+  display: inline;
+  white-space: pre !important;
+  background: transparent !important;
+}
+
+/* 确保 highlight.js 的所有样式都能正常显示 */
+.markdown-content .hljs {
+  white-space: pre !important;
+  color: #e6e6e6;
+  background: transparent !important;
+}
+
+.markdown-content .hljs span {
+  white-space: pre !important;
+  display: inline;
+  background: transparent !important;
+}
+
+/* 移除所有 highlight.js 语法高亮的背景色 */
+.markdown-content .hljs-subst,
+.markdown-content .hljs-title,
+.markdown-content .hljs-name,
+.markdown-content .hljs-type,
+.markdown-content .hljs-attr,
+.markdown-content .hljs-symbol,
+.markdown-content .hljs-bullet,
+.markdown-content .hljs-addition,
+.markdown-content .hljs-variable,
+.markdown-content .hljs-template-variable,
+.markdown-content .hljs-link {
+  background: transparent !important;
+}
+
+/* 苹果风格代码块 */
+.markdown-content pre {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 覆盖 github-dark.css 的背景色 */
+.markdown-content .hljs-keyword,
+.markdown-content .hljs-selector-tag,
+.markdown-content .hljs-literal,
+.markdown-content .hljs-section,
+.markdown-content .hljs-link,
+.markdown-content .hljs-built_in {
+  background: transparent !important;
+}
+
+.markdown-content .hljs-string,
+.markdown-content .hljs-title,
+.markdown-content .hljs-name,
+.markdown-content .hljs-type,
+.markdown-content .hljs-attribute,
+.markdown-content .hljs-symbol,
+.markdown-content .hljs-bullet,
+.markdown-content .hljs-addition,
+.markdown-content .hljs-variable,
+.markdown-content .hljs-template-tag,
+.markdown-content .hljs-template-variable {
+  background: transparent !important;
+}
+
+/* 通用规则：移除所有 highlight.js span 的背景色 */
+.markdown-content pre code span {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 确保所有代码高亮元素都是透明的 */
+.markdown-content .hljs-comment,
+.markdown-content .hljs-quote,
+.markdown-content .hljs-meta,
+.markdown-content .hljs-deletion,
+.markdown-content .hljs-number,
+.markdown-content .hljs-regexp,
+.markdown-content .hljs-literal,
+.markdown-content .hljs-built_in,
+.markdown-content .hljs-builtin-name,
+.markdown-content .hljs-class,
+.markdown-content .hljs-function {
+  background: transparent !important;
+}
+
+/* 最强规则：所有代码块的子元素都透明 */
+.markdown-content pre > code > * {
+  background: transparent !important;
+}
+
+.markdown-content pre > code > span {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 针对所有可能的 highlight.js 类 */
+.markdown-content .hljs-keyword,
+.markdown-content .hljs-selector-tag,
+.markdown-content .hljs-literal,
+.markdown-content .hljs-section,
+.markdown-content .hljs-link,
+.markdown-content .hljs-built_in,
+.markdown-content .hljs-builtin-name,
+.markdown-content .hljs-class,
+.markdown-content .hljs-function,
+.markdown-content .hljs-title,
+.markdown-content .hljs-name,
+.markdown-content .hljs-type,
+.markdown-content .hljs-attr,
+.markdown-content .hljs-attribute,
+.markdown-content .hljs-symbol,
+.markdown-content .hljs-bullet,
+.markdown-content .hljs-addition,
+.markdown-content .hljs-variable,
+.markdown-content .hljs-template-tag,
+.markdown-content .hljs-template-variable,
+.markdown-content .hljs-string,
+.markdown-content .hljs-comment,
+.markdown-content .hljs-quote,
+.markdown-content .hljs-meta,
+.markdown-content .hljs-deletion,
+.markdown-content .hljs-number,
+.markdown-content .hljs-regexp,
+.markdown-content .hljs-subst {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 列表样式修复 */
+.markdown-content ol,
+.markdown-content ul {
+  margin-left: 0;
+  padding-left: 1.5rem;
+}
+
+.markdown-content ol li,
+.markdown-content ul li {
+  margin-left: 0;
+  padding-left: 0.25rem;
+}
+
+/* 列表项中的段落样式 */
+.markdown-content li > p:first-child {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.markdown-content li > p:not(:first-child) {
+  display: block !important;
+  margin-top: 1rem !important;
+}
+
+/* Emoji 样式支持 */
+.markdown-content {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', 'EmojiSymbols', 'Twemoji', sans-serif;
+}
+
+.markdown-content img.emoji {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  margin: 0 0.1em;
+}
+
+/* 确保 emoji 字体正确显示 */
+@supports (font: 'Segoe UI Emoji') {
+  .markdown-content {
+    font-family: 'Segoe UI Emoji', -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Twemoji', sans-serif;
+  }
+}
+
+@supports (font: 'Apple Color Emoji') {
+  .markdown-content {
+    font-family: 'Apple Color Emoji', -apple-system, BlinkMacSystemFont, 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji', sans-serif;
+  }
+}
+
+/* 平滑滚动效果 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 脚注滚动时的边距 */
+.scroll-mt-16 {
+  scroll-margin-top: 16px;
+}
+
+/* Notion 内容容器样式（react-notion-x） */
+.notion-container {
+  color: var(--foreground);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* 标题样式 - 霓虹配色 */
+.notion-container .notion-h1,
+.notion-container [data-block-id^="h1"] {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 32px 0 16px 0;
+  color: var(--foreground);
+  border-bottom: 2px solid var(--neon-lime);
+  padding-bottom: 8px;
+}
+
+.notion-container .notion-h2,
+.notion-container [data-block-id^="h2"] {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 24px 0 12px 0;
+  color: var(--foreground);
+}
+
+.notion-container .notion-h3,
+.notion-container [data-block-id^="h3"] {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0 10px 0;
+  color: var(--foreground);
+}
+
+/* 引用块 */
+.notion-container .notion-quote {
+  border-left: 4px solid var(--neon-pink);
+  padding-left: 16px;
+  margin: 16px 0;
+  color: var(--foreground);
+  font-style: italic;
+}
+
+/* 代码块 */
+.notion-container .notion-code {
   background: var(--bg-card);
   border: 1px solid var(--neon-cyan);
   border-radius: 8px;
   padding: 16px;
+  margin: 16px 0;
   overflow-x: auto;
-}
-
-code {
   font-family: 'Courier New', monospace;
 }
+
+/* 图片 */
+.notion-container .notion-image {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 16px 0;
+  border: 1px solid rgba(204, 255, 0, 0.3);
+}
+
+/* 提示框 */
+.notion-container .notion-callout {
+  background: rgba(255, 102, 0, 0.1);
+  border-left: 4px solid var(--neon-orange);
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+/* 链接样式 */
+.notion-container a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.notion-container a:hover {
+  color: var(--neon-pink);
+  text-decoration: underline;
+}
+
+/* 书签/链接卡片 */
+.notion-container .notion-bookmark {
+  border: 1px solid var(--neon-lime);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  transition: all 0.3s ease;
+}
+
+.notion-container .notion-bookmark:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+/* 分割线 */
+.notion-container .notion-divider {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid var(--neon-cyan);
+}
+
+
