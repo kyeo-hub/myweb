@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkEmoji from 'remark-emoji';
 import remarkFootnotes from 'remark-footnotes';
+import remarkBreaks from 'remark-breaks';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeKatex from 'rehype-katex';
 import rehypeRaw from 'rehype-raw';
@@ -214,7 +215,7 @@ export function MDXContent({ content }: MDXContentProps) {
   return (
     <div className="markdown-content">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkMath, remarkEmoji, remarkFootnotes, remarkHighlightSyntax]}
+        remarkPlugins={[remarkBreaks, remarkGfm, remarkMath, remarkEmoji, remarkFootnotes, remarkHighlightSyntax]}
         rehypePlugins={[rehypeRaw, rehypeHighlight, rehypeKatex]}
         components={{
           button: HTMLButton,
