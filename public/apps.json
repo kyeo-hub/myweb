@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-03T15:40:00Z",
+  "source": {
+    "name": "kyeo.top 个人应用源",
+    "url": "https://github.com/kyeo-hub/myweb",
+    "site": "https://kyeo.top/apps"
+  },
+  "apps": [
+    {
+      "slug": "musicmate",
+      "appname": "musicmate",
+      "file_prefix": "musicmate",
+      "display_name": "MusicMate 音乐管家",
+      "description": "飞牛 fnOS 音乐管理工具：ID3/FLAC 标签编码修复（GBK/Big5 乱码→UTF-8）、重复文件去重（SHA-256 + 音频指纹）、按标签整理目录、批量标签编辑与封面管理、生成 .m3u8 播放列表。零依赖 Python 实现。",
+      "version": "0.20.6",
+      "service_port": 4534,
+      "homepage_url": "https://github.com/kyeo-hub/musicmate",
+      "icon_url": "https://kyeo.top/apps/icons/musicmate.png",
+      "platforms": ["x86", "arm"],
+      "files": {
+        "x86": "https://files.kyeo.top/apps/musicmate_0.20.6_x86.fpk",
+        "arm": "https://files.kyeo.top/apps/musicmate_0.20.6_arm.fpk"
+      },
+      "sha256": {
+        "x86": "cecfd1d75b5589d45cb7b8b412bbbe7384d38392e5d1bcb95d20a3c876c0f2f6",
+        "arm": "47aefa8c450514d8c1e489446225b8521d6f91e48dae583ec7f9c16fd648a88a"
+      },
+      "updated_at": "2026-09-03T00:00:00Z",
+      "app_type": "native",
+      "category": "media"
+    },
+    {
+      "slug": "cleanfnos",
+      "appname": "cleanfnos",
+      "file_prefix": "cleanfnos",
+      "display_name": "CleanFnOS 系统清理",
+      "description": "飞牛 fnOS 综合清理工具：卸载应用残留、网盘挂载残余、Docker 清理、临时文件、系统回收站、空目录、重复文件、大文件查找、系统缓存清理、KVM 鬼影快照管理、定时清理与通知推送（Bark/钉钉/飞书/企业微信/Telegram）。删除默认移入回收站可恢复，高风险操作需确认。",
+      "version": "1.7.0",
+      "service_port": 47939,
+      "homepage_url": "https://github.com/kyeo-hub/CleanFnOS",
+      "icon_url": "https://kyeo.top/apps/icons/cleanfnos.png",
+      "platforms": ["x86", "arm"],
+      "files": {
+        "x86": "https://files.kyeo.top/apps/cleanfnos_1.7.0_x86.fpk",
+        "arm": "https://files.kyeo.top/apps/cleanfnos_1.7.0_arm.fpk"
+      },
+      "sha256": {
+        "x86": "3e1639571b36b6717e764b37a6780ae289355423cc1fb0f08c3419649eaa442b",
+        "arm": "eedf4fb6f92db2593556fd0891738a6110464c7b216c8d74a38eaacba8367257"
+      },
+      "updated_at": "2026-08-19T00:00:00Z",
+      "app_type": "native",
+      "category": "system"
+    },
+    {
+      "slug": "iptv-manager",
+      "appname": "iptv-manager",
+      "file_prefix": "iptv-manager",
+      "display_name": "IPTV 本地测速管理",
+      "description": "聚合多源 IPTV 地址，本地测速、过滤、生成可用播放列表的可视化管理应用。支持定时测速更新，并将 result.m3u 自动发布到 cnb.cool 仓库，替代 GitHub Actions 同步方案。",
+      "version": "1.1.14",
+      "service_port": 8082,
+      "homepage_url": "https://kyeo.top",
+      "icon_url": "https://kyeo.top/apps/icons/iptv-manager.png",
+      "platforms": ["x86"],
+      "files": {
+        "x86": "https://files.kyeo.top/apps/iptv-manager_1.1.14_x86.fpk"
+      },
+      "sha256": {
+        "x86": "9042c7d15bcc4cdf2fbfd56e4f619b20af43b73696c2961ee345f479c2ed3307"
+      },
+      "updated_at": "2026-10-03T00:00:00Z",
+      "app_type": "native",
+      "category": "media"
+    }
+  ]
+}
