@@ -17,7 +17,10 @@
       "service_port": 4534,
       "homepage_url": "https://github.com/kyeo-hub/musicmate",
       "icon_url": "https://kyeo.top/apps/icons/musicmate.png",
-      "platforms": ["x86", "arm"],
+      "platforms": [
+        "x86",
+        "arm"
+      ],
       "files": {
         "x86": "https://files.kyeo.top/apps/musicmate_0.20.6_x86.fpk",
         "arm": "https://files.kyeo.top/apps/musicmate_0.20.6_arm.fpk"
@@ -40,7 +43,10 @@
       "service_port": 47939,
       "homepage_url": "https://github.com/kyeo-hub/CleanFnOS",
       "icon_url": "https://kyeo.top/apps/icons/cleanfnos.png",
-      "platforms": ["x86", "arm"],
+      "platforms": [
+        "x86",
+        "arm"
+      ],
       "files": {
         "x86": "https://files.kyeo.top/apps/cleanfnos_1.7.0_x86.fpk",
         "arm": "https://files.kyeo.top/apps/cleanfnos_1.7.0_arm.fpk"
@@ -63,7 +69,9 @@
       "service_port": 8082,
       "homepage_url": "https://kyeo.top",
       "icon_url": "https://kyeo.top/apps/icons/iptv-manager.png",
-      "platforms": ["x86"],
+      "platforms": [
+        "x86"
+      ],
       "files": {
         "x86": "https://files.kyeo.top/apps/iptv-manager_1.1.14_x86.fpk"
       },
